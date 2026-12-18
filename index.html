@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Brize | Marketing digital, pauta y desarrollo de software</title>
-    <meta name="description" content="En Brize diseñamos estrategias de marketing, gestionamos campañas en Meta Ads y Google Ads y desarrollamos software a la medida. Conoce nuestros proyectos.">
+    <title>Brize | Contenido profesional, marketing digital y software</title>
+    <meta name="description" content="Creación de contenido profesional, gestión de redes, Meta Ads y desarrollo de software a la medida. Compara los planes de Brize y solicita una cita por WhatsApp.">
     <meta name="theme-color" content="#008ff5">
     <link rel="icon" href="/images/favicon.png">
     <link rel="preload" href="/images/cielo.webp" as="image">
     <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/commerce.css">
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -17,6 +18,8 @@
       <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
       <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
       <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C17.8 12.5 19.5 14.2 32 16 19.5 17.8 17.8 19.5 16 32 14.2 19.5 12.5 17.8 0 16 12.5 14.2 14.2 12.5 16 0Z"/></symbol>
       <symbol id="wa" viewBox="0 0 24 24">
         <path d="M21.5 12A9.5 9.5 0 0 1 7.4 20.3L2 21.8l1.5-5.2A9.5 9.5 0 1 1 21.5 12Z"/>
@@ -32,10 +35,11 @@
         <nav id="nav" aria-label="Principal">
           <a href="#inicio" aria-current="location">Inicio</a>
           <a href="#servicios">Servicios</a>
+          <a href="#precios">Precios</a>
           <a href="#proyectos">Proyectos</a>
           <a href="#clientes">Clientes</a>
         </nav>
-        <a class="btn talk" href="#contacto">Hablemos <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button class="btn talk" data-book aria-haspopup="dialog">Agendar cita <svg aria-hidden="true"><use href="#calendar"/></svg></button>
         <button id="menu" aria-controls="nav" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
       </div>
     </header>
@@ -46,10 +50,10 @@
             <h1 id="headline">Marketing y<br> software para<br>
               <span>despegar<svg class="swash" viewBox="0 0 410 27" preserveAspectRatio="none" aria-hidden="true"><path d="M2 21C77 1 243 -7 381 9C393 10 413 16 408 19C405 21 390 18 374 17C241 7 120 16 11 27C5 28 -2 25 2 21Z"/></svg></span><b>.</b>
             </h1>
-            <p>Atrae clientes con campañas digitales y gestiona tus ventas, pedidos e inventario con software a la medida.</p>
+            <p>Atrae clientes con contenido profesional para tus redes y gestiona tus ventas, pedidos e inventario con software a la medida.</p>
             <div class="actions">
               <a href="#proyectos" class="btn orange">Ver proyectos <svg aria-hidden="true"><use href="#out"/></svg></a>
-              <a href="#servicios" class="btn ghost">Nuestros servicios <svg aria-hidden="true"><use href="#down"/></svg></a>
+              <a href="#precios" class="btn ghost">Planes y precios <svg aria-hidden="true"><use href="#down"/></svg></a>
             </div>
           </div>
           <div class="art" aria-hidden="true">
@@ -91,9 +95,9 @@
         <div class="services">
           <article>
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17h11L39 7v30L19 27H8c-6 0-6-10 0-10ZM19 17v10m-1 0 4 12c.8 3-6.5 4-7.5 1L10 27"/><path class="accent" d="m44 15 2-2m-2 9h3m-3 7 2 2"/></svg>
-            <h3>Marketing digital</h3>
-            <p>Definimos a quién quieres llegar y qué contarle en redes, buscadores y correo para convertir visitas en clientes.</p>
-            <button class="more" data-service="marketing" aria-haspopup="dialog" aria-label="Ver servicio de marketing digital">Ver servicio <svg aria-hidden="true"><use href="#out"/></svg></button>
+            <h3>Creación de Contenido Profesional</h3>
+            <p>Convertimos lo que vendes en publicaciones, carruseles y videos cortos para que tus clientes conozcan tu marca.</p>
+            <button class="more" data-service="marketing" aria-haspopup="dialog" aria-label="Ver servicio de creación de contenido profesional">Ver servicio <svg aria-hidden="true"><use href="#out"/></svg></button>
           </article>
           <article>
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 42a19 19 0 1 1 19-19M21 33a10 10 0 1 1 12-12"/><path class="accent" d="m23 23 20 7-8 4 8 8-3 3-8-8-3 6Z"/></svg>
@@ -108,6 +112,24 @@
             <button class="more" data-service="software" aria-haspopup="dialog" aria-label="Ver servicio de software a medida">Ver servicio <svg aria-hidden="true"><use href="#out"/></svg></button>
           </article>
         </div>
+      </section>
+
+      <section class="section wrap" id="precios" aria-labelledby="pricing-title">
+        <p class="label">Tarifas</p>
+        <div class="pricing-head">
+          <h2 id="pricing-title">Planes y precios<span>.</span></h2>
+          <label class="country-field">
+            <span>País y moneda</span>
+            <select id="country" name="country"></select>
+          </label>
+        </div>
+        <div class="pricing-controls" role="group" aria-label="Tipo de servicio">
+          <button data-category="marketing" aria-pressed="true" aria-controls="offers">Marketing digital</button>
+          <button data-category="software" aria-pressed="false" aria-controls="offers">Software</button>
+        </div>
+        <div id="offers"></div>
+        <p class="pricing-note" id="price-note"></p>
+        <p class="pricing-note" id="exchange-note" role="status"></p>
       </section>
 
       <section class="section" id="proyectos" aria-labelledby="projects-title">
@@ -129,14 +151,14 @@
         <h2 id="clients-title">Marcas con las que trabajamos<span>.</span></h2>
         <div class="clients">
           <div>
-            <h3>Marketing y pauta digital</h3>
+            <h3>Creación de Contenido Profesional</h3>
             <ul class="campaigns">
               <li class="dealer">
                 <div class="dealer-heading">
                   <img src="/marcas/fersautos.png" alt="FERSAUTOS" width="1441" height="140" loading="lazy">
-                  <span>Campañas para 13 marcas</span>
+                  <span>Contenido para 13 marcas</span>
                 </div>
-                <ul class="automakers" aria-label="Marcas de las campañas de FERSAUTOS">
+                <ul class="automakers" aria-label="Marcas con contenido profesional para FERSAUTOS">
                   <li><img src="/marcas/fersautos/hyundai.png" alt="" loading="lazy">Hyundai</li>
                   <li><img src="/marcas/fersautos/peugeot.png" alt="" loading="lazy">Peugeot</li>
                   <li><img src="/marcas/fersautos/fiat.png" alt="" loading="lazy">Fiat</li>
@@ -173,7 +195,8 @@
           <h2 id="contact-title">Hablemos de tu proyecto<span>.</span></h2>
           <p>Cuéntanos qué quieres lograr y veamos cómo podemos ayudarte.</p>
           <div class="actions">
-            <a class="btn orange" href="https://wa.me/573185678020?text=Hola%20Brize%2C%20quiero%20hablar%20sobre%20mi%20proyecto." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+            <button class="btn orange" data-book aria-haspopup="dialog"><svg aria-hidden="true"><use href="#calendar"/></svg>Agendar cita</button>
+            <a class="btn ghost" href="https://wa.me/573185678020?text=Hola%20Brize%2C%20quiero%20hablar%20sobre%20mi%20proyecto." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
             <a class="btn ghost" href="mailto:juancarrillo6586@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Enviar correo</a>
           </div>
         </div>
@@ -185,9 +208,53 @@
       <a href="https://wa.me/573185678020" target="_blank" rel="noopener noreferrer">+57 318 567 8020</a>
       <a href="#inicio" class="top" aria-label="Volver arriba"><svg aria-hidden="true"><use href="#down"/></svg></a>
     </footer>
-    <dialog aria-labelledby="detail-title">
+    <dialog id="details" aria-labelledby="detail-title">
       <button class="close" aria-label="Cerrar"><svg aria-hidden="true"><use href="#plus"/></svg></button>
       <div id="detail"></div>
+    </dialog>
+    <dialog id="booking" aria-labelledby="booking-title">
+      <button class="close" type="button" aria-label="Cerrar agendador"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+      <div class="booking-body">
+        <p class="label">Brize Digital</p>
+        <h2 id="booking-title">Agenda una cita<span>.</span></h2>
+        <p>Propón una fecha y hora. Confirmaremos la disponibilidad contigo por WhatsApp.</p>
+        <form id="booking-form" method="dialog">
+          <label>Nombre y apellido
+            <input name="name" type="text" required maxlength="80" placeholder="Tu nombre" autocomplete="name">
+          </label>
+          <label>Correo (opcional)
+            <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="tu@correo.com">
+          </label>
+          <label>Servicio
+            <select id="booking-service" name="service" required></select>
+          </label>
+          <label>País y moneda
+            <select id="booking-country" name="country"></select>
+          </label>
+          <output class="wide" id="booking-price" for="booking-service booking-country"></output>
+          <label>Fecha
+            <input name="date" type="date" required aria-describedby="time-note">
+          </label>
+          <label>Hora local
+            <input name="time" type="time" required aria-describedby="time-note">
+          </label>
+          <p class="wide" id="time-note" aria-live="polite"></p>
+          <label class="wide">Modalidad
+            <select name="mode">
+              <option value="virtual">Videollamada por WhatsApp</option>
+              <option value="presencial">Presencial</option>
+            </select>
+          </label>
+          <label class="wide" hidden>Ciudad y lugar de encuentro
+            <input name="place" type="text" maxlength="140" placeholder="Ciudad, sitio o dirección" disabled>
+          </label>
+          <label class="wide">Motivo de la cita
+            <textarea name="reason" rows="2" required maxlength="400" placeholder="Cuéntanos brevemente qué necesitas"></textarea>
+          </label>
+          <button class="btn blue wide" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Continuar a WhatsApp</button>
+          <p class="wide booking-hint">Se abrirá el chat de Brize con tu solicitud lista para enviar.</p>
+        </form>
+      </div>
     </dialog>
   </body>
 </html>

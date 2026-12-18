@@ -1,11 +1,11 @@
 export const services = {
   marketing: {
-    title: 'Marketing digital',
-    intro: 'Partimos de una pregunta concreta. ¿Qué necesita saber tu cliente antes de comprar? Con esa respuesta elegimos los temas, los canales y el momento de cada mensaje.',
+    title: 'Creación de Contenido Profesional',
+    intro: 'Definimos qué necesita saber tu cliente antes de comprar y cómo mostrarle tu producto en redes. Elige recibir las piezas listas para publicar o delegar también la gestión de tus perfiles.',
     tasks: [
-      'Definimos el público, los objetivos comerciales y un calendario de contenidos para redes sociales y correo.',
-      'Optimizamos las páginas de tu negocio para las búsquedas que hacen tus clientes en Google (SEO).',
-      'Medimos qué contenidos generan consultas, reservas o compras y ajustamos el plan con esos datos.',
+      'Preparamos un calendario de temas y formatos según tu público y tus objetivos.',
+      'Diseñamos publicaciones, editamos videos y redactamos los textos con el tono de tu marca.',
+      'Con el plan Pro también gestionamos Instagram, TikTok, Facebook y los anuncios en Meta Ads.',
     ],
   },
   pauta: {

@@ -1,4 +1,6 @@
 import { projects, services, softwareClients, type Project } from './catalog'
+import { initPricing, showCategory } from './pricing'
+import { initBooking } from './booking'
 
 function element<T extends HTMLElement = HTMLElement>(selector: string) {
   return document.querySelector<T>(selector)!
@@ -97,12 +99,12 @@ element('#brands-list').innerHTML = softwareClients.map(({name, project, url}) =
   return `<li><span>${name}</span></li>`
 }).join('')
 
-const dialog = element<HTMLDialogElement>('dialog')
+const dialog = element<HTMLDialogElement>('#details')
 const detail = element('#detail')
 
-function contact(subject: string) {
+function contact(subject: string, compact = false) {
   const message = encodeURIComponent(`Hola Brize, me interesa ${subject}. ¿Podemos hablar?`)
-  return `<a class="btn blue" href="https://wa.me/573185678020?text=${message}" ${external}>${icon('wa')} Consultar por WhatsApp</a>`
+  return `<a class="${compact ? 'more' : 'btn blue'}" href="https://wa.me/573185678020?text=${message}" ${external}>${icon('wa')} ${compact ? 'WhatsApp' : 'Consultar por WhatsApp'}</a>`
 }
 
 function showDialog(html: string) {
@@ -140,7 +142,8 @@ function serviceDetails(key: keyof typeof services) {
       <p>${service.intro}</p>
       <ul>${service.tasks.map(task => `<li>${task}</li>`).join('')}</ul>
       <div class="actions">
-        ${contact('el servicio de ' + service.title)}
+        <a href="#precios" data-plans="${key}" class="btn blue">Ver precios ${icon('down')}</a>
+        ${contact('el servicio de ' + service.title, true)}
         <a href="mailto:juancarrillo6586@gmail.com?subject=${encodeURIComponent('Consulta sobre ' + service.title)}" class="more">${icon('mail')} Enviar correo</a>
       </div>
     </div>`)
@@ -149,6 +152,11 @@ function serviceDetails(key: keyof typeof services) {
 document.addEventListener('click', event => {
   const target = event.target as Element
   if (!target.closest('#menu')) setMenu(false)
+  const plansLink = target.closest<HTMLAnchorElement>('[data-plans]')
+  if (plansLink) {
+    dialog.close()
+    showCategory(plansLink.dataset.plans === 'software' ? 'software' : 'marketing')
+  }
   const trigger = target.closest('button')
   const key = trigger?.dataset.service as keyof typeof services | undefined
   if (key) serviceDetails(key)
@@ -157,13 +165,17 @@ document.addEventListener('click', event => {
     if (project) projectDetails(project)
   }
 })
-element('.close').addEventListener('click', () => dialog.close())
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return
-  const box = dialog.getBoundingClientRect()
-  if (event.clientX < box.left || event.clientX > box.right ||
-      event.clientY < box.top || event.clientY > box.bottom) dialog.close()
-})
+for (const modal of document.querySelectorAll('dialog')) {
+  modal.querySelector('.close')!.addEventListener('click', () => modal.close())
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return
+    const box = modal.getBoundingClientRect()
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) modal.close()
+  })
+}
 
+initPricing()
+initBooking()
 showProjects()
 syncHeader()
