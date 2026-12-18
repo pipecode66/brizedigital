@@ -108,7 +108,6 @@ export const softwareClients: {name: string; project?: string; url?: string}[] =
   {name: 'Sandelí', project: 'menu'},
   {name: 'INTERMEDIOS Publicidad', project: 'gestion'},
   {name: 'El Cigüeñal', url: 'https://www.rectificadoraelcigueñal.com/'},
-  {name: 'CryoME'},
   {name: 'Confecciones Glamor', project: 'glamor'},
   {name: 'Joyería Querubim', project: 'querubim'},
   {name: 'Yeyer Motors', project: 'yeyer'},

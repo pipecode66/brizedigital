@@ -27,7 +27,7 @@ Conecta el alojamiento estático a la rama `main` de [pipecode66/brizedigital](h
 - Para sumar un proyecto, agrega un registro en `projects` y guarda su imagen como `public/proyectos/<id>.webp`. Las capturas de gestión, inventario y puntos usan datos de ejemplo. Lente es una demostración.
 - [src/main.ts](src/main.ts) gestiona el menú, los filtros, los diálogos y los mensajes sugeridos. Si cambia el correo o el número, actualiza también los enlaces de [index.html](index.html).
 - Los botones de contacto abren WhatsApp o el cliente de correo. El visitante decide si envía el mensaje.
-- En el listado de software, CryoME figura sin enlace porque su antigua dirección lleva a otro sitio. El proyecto de Sacramento Mechanic's se presenta en la web pública como Rapi Mobile Mechanic.
+- El proyecto de Sacramento Mechanic's se presenta en la web pública como Rapi Mobile Mechanic.
 
 ## Identidad visual
 
