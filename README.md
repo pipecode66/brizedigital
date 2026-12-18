@@ -33,6 +33,8 @@ Conecta el alojamiento estático a la rama `main` de [pipecode66/brizedigital](h
 
 La paleta está en [src/style.css](src/style.css). El símbolo naranja de Brize y las fuentes Gotham y Urbancat proceden de la carpeta de marca. Las variantes para la web están en `public/images` y `public/fonts`. Conviene verificar que las licencias de las fuentes permitan su uso web comercial antes de publicar.
 
+Los logos de las campañas se sirven desde `public/marcas/`. Las fuentes son el [catálogo de FERSAUTOS](https://www.fersautos.co/vehiculos/), [Inchcape Colombia](https://www.inchcape.com.co/vehiculos-comerciales) para DFSK y Mack, [Rosé Bridal Collection](https://www.rosebridalcollection.net/) y [Producciones y Eventos Premier](https://www.facebook.com/ProduccionesyEventosPremier/).
+
 La portada combina dos recursos creados con la herramienta integrada de generación de imágenes. Los textos completos usados para generarlos quedan junto a esta guía.
 
 | Recurso | Instrucciones |

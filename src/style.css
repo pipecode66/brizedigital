@@ -120,12 +120,27 @@ h3 {font-size:clamp(1.25rem, 1.7vw, 1.62rem); font-weight:700; letter-spacing:-.
 .project-category {font-size:.92rem; color:var(--muted); display:block; margin-top:4px; letter-spacing:-.02em}
 .portfolio-actions {margin-top:50px; gap:32px}
 .portfolio-actions .more {margin:0; color:var(--ink)}
-.clients {display:grid; grid-template-columns: .84fr 1.16fr; gap:7%; margin-top:52px}
+.clients {display:grid; grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr); gap:6%; margin-top:52px}
 .clients h3 {color:var(--link); margin:0 0 22px}
 .clients ul {padding:0; list-style:none; font-weight:500}
-.clients li {border-top:1px solid var(--line); letter-spacing:-.032em}
-.campaigns li {padding:21px 0}
-.campaigns p {font-size:.94rem; line-height:1.7; font-weight:400; margin-top:9px; color:var(--muted); max-width:43ch}
+.campaigns>li, #brands-list li {border-top:1px solid var(--line); letter-spacing:-.032em}
+.campaigns {display:grid; grid-template-columns:1fr 1fr}
+.dealer {grid-column:1 / -1; padding:24px 0}
+.dealer-heading {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:.84rem}
+.dealer-heading img {width:clamp(146px,13.5vw,192px); filter:brightness(0) saturate(100%) invert(13%) sepia(21%) saturate(1892%) hue-rotate(175deg)}
+.automakers {display:flex; justify-content:center; flex-wrap:wrap; margin-top:24px; row-gap:16px}
+.automakers li {flex:0 0 14.28%; display:flex; flex-direction:column; align-items:center; overflow:hidden; font-size:.72rem; color:var(--muted); letter-spacing:-.025em; text-align:center}
+.automakers li:nth-child(n+8) {flex-basis:16.66%}
+.automakers img {width:88%; max-width:76px; height:46px; object-fit:contain; margin-bottom:5px}
+/* El archivo de Subaru incluye márgenes transparentes alrededor del emblema. */
+.automakers .subaru {width:min(118%,90px); max-width:none; object-fit:cover; object-position:50% 45%}
+.automakers .dfsk {filter:contrast(1.6); transform:scale(1.7)}
+.automakers .mack {filter:contrast(1.6); transform:scale(1.18)}
+.campaign-brand {display:flex; align-items:center; justify-content:center; gap:16px; padding-top:24px; font-size:.93rem; line-height:1.4}
+.campaign-brand img {width:32%; max-width:92px}
+.campaign-brand .premier {width:24%; max-width:64px; border-radius:50%}
+.campaign-brand span {max-width:15ch; text-wrap:balance}
+.campaign-brand img:not(.premier) + span {max-width:12ch}
 #brands-list {display:grid; grid-template-columns:1fr 1fr; column-gap:6%}
 #brands-list :is(a,button,span) {text-align:left; width:100%; display:flex; gap:8px; align-items:center; justify-content:space-between; padding:16px 0; font-size:.94rem}
 #brands-list :is(a,button):hover {color:var(--link)}
@@ -163,7 +178,8 @@ dialog::backdrop {background:#061933a6; backdrop-filter:blur(7px)}
   .talk {min-height:45px}
   .intro p {max-width:min(25em,83%)}
   .art {width:46.5%; right:-.7%}
-  .clients {gap:4%; grid-template-columns:.8fr 1.2fr}
+  .clients {gap:4%}
+  .campaign-brand {font-size:.86rem; gap:10px}
   #brands-list :is(a,button,span) {font-size:.87rem}
 }
 @media (max-width:1000px) {
@@ -181,8 +197,8 @@ dialog::backdrop {background:#061933a6; backdrop-filter:blur(7px)}
   .services p {font-size:.91rem}
   #projects {grid-template-columns:1fr 1fr; column-gap:26px}
   .project-name {font-size:1.25rem}
-  .clients {grid-template-columns:1fr; gap:38px}
-  .campaigns p {max-width:70ch}
+  .clients {grid-template-columns:minmax(0,1fr); gap:38px}
+  .campaign-brand {font-size:1rem; gap:16px}
   #brands-list :is(a,button,span) {font-size:1rem}
 }
 @media (max-width:800px) {
@@ -243,7 +259,9 @@ dialog::backdrop {background:#061933a6; backdrop-filter:blur(7px)}
   .portfolio-actions {flex-direction:column; gap:22px; margin-top:36px}
   .clients {margin-top:36px; gap:30px}
   .clients h3 {margin-bottom:16px}
-  .campaigns li {padding:17px 0}
+  .campaign-brand {flex-direction:column; text-align:center; justify-content:flex-start; gap:12px; font-size:.88rem}
+  .campaign-brand img, .campaign-brand .premier {height:56px; width:auto}
+  .campaign-brand span {max-width:18ch}
   #brands-list {grid-template-columns:1fr}
   #contacto {padding:72px 0 110px; background-size:130% 100%; background-position:40% bottom}
   #contacto p {font-size:.97rem}
@@ -259,6 +277,13 @@ dialog::backdrop {background:#061933a6; backdrop-filter:blur(7px)}
   .preview img {max-height:30vh}
   .preview + .copy {padding-top:24px}
   .close {width:38px; height:38px; top:10px; margin:10px 10px -48px 0}
+}
+@media (max-width:530px) {
+  .dealer-heading {flex-direction:column; gap:9px}
+  .dealer-heading img {width:170px}
+  .automakers {margin-top:19px}
+  .automakers li {flex-basis:20%}
+  .automakers li:nth-child(n+6) {flex-basis:25%}
 }
 @media (max-width:374px) {
   #filters {display:grid; grid-template-columns:repeat(6,1fr)}
